@@ -1,5 +1,7 @@
 ﻿from datetime import datetime
-from src.hola_mundo import saludar
+import json
+
+from src.hola_mundo import construir_parser, formatear_saludo, main, saludar
 
 
 def test_saludar_valores_por_defecto():
@@ -16,3 +18,24 @@ def test_saludar_valores_personalizados():
     assert resultado["proyecto"] == "Mundo Neralu"
     assert resultado["motor"] == "Custom Engine"
     assert resultado["estado"] == "listo"
+
+
+def test_formatear_saludo_texto_y_json():
+    payload = {"proyecto": "Demo", "motor": "Engine"}
+    assert formatear_saludo(payload, como_json=False) == "Hola Mundo desde Demo (Engine)"
+    parsed = json.loads(formatear_saludo(payload, como_json=True))
+    assert parsed["proyecto"] == "Demo"
+
+
+def test_main_con_argumentos(capsys):
+    code = main(["--proyecto", "Neralu", "--motor", "CLI"])
+    captured = capsys.readouterr()
+    assert code == 0
+    assert "Hola Mundo desde Neralu (CLI)" in captured.out
+
+
+def test_parser_defaults():
+    args = construir_parser().parse_args([])
+    assert args.proyecto == "Grupo Tonalix"
+    assert args.motor == "Tonalix Gemini Engine"
+    assert args.json is False
