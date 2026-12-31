@@ -1,0 +1,31 @@
+﻿name: CI Check
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate Python script
+        run: |
+          python -m py_compile src/hola_mundo.py
+          python src/hola_mundo.py
+
+      - name: Check optional Node script if present
+        run: |
+          if [ -f src/hola_mundo.js ]; then
+            node --check src/hola_mundo.js
+          fi
