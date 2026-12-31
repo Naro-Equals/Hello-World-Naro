@@ -4,7 +4,7 @@ from src.hola_mundo import saludar
 
 def test_saludar_valores_por_defecto():
     resultado = saludar()
-    assert resultado["repo"] == "Hola-Mundo-Naro"
+    assert resultado["repo"] == "Hello-World-Naro"
     assert resultado["proyecto"] == "Grupo Tonalix"
     assert resultado["motor"] == "Tonalix Gemini Engine"
     assert resultado["estado"] == "listo"
