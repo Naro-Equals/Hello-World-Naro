@@ -1,4 +1,6 @@
-﻿# Mundo Neralu - Hola-Mundo-Naro
+# Mundo Neralu - Hola-Mundo-Naro
+
+[![CI Check](https://github.com/Naro-Equals/Hello-World-Naro/actions/workflows/check.yml/badge.svg)](https://github.com/Naro-Equals/Hello-World-Naro/actions/workflows/check.yml)
 
 La ruta mas rapida desde la solicitud hasta la produccion con **Mundo Neralu**.
 
@@ -11,3 +13,6 @@ La ruta mas rapida desde la solicitud hasta la produccion con **Mundo Neralu**.
 ```powershell
 python -m pytest -v
 python .\src\hola_mundo.py --json
+
+## Seguridad
+Consulta [SECURITY.md](./SECURITY.md). Licencia MIT (ver `LICENSE`).
