@@ -2,9 +2,13 @@
 
 on:
   push:
-    branches: [ "main" ]
+    branches:
+      - main
+      - principal
   pull_request:
-    branches: [ "main" ]
+    branches:
+      - main
+      - principal
 
 jobs:
   validate:
@@ -25,5 +29,4 @@ jobs:
       - name: Validate Python script and run tests
         run: |
           python -m py_compile src/hola_mundo.py
-          python src/hola_mundo.py
-          python -m pytest -v
+          PYTHONPATH=. python -m pytest -v
