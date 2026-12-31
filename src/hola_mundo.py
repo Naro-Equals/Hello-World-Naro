@@ -6,7 +6,7 @@ proyecto: str = "Mundo Neralu",
 motor: str = "Neralu Engine",
 ) -> dict:
 return {
-"repo": "Hola-Mundo-Naro",
+"repo": "Hello-World-Naro",
 "proyecto": proyecto,
 "motor": motor,
 "estado": "listo",
